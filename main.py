@@ -108,6 +108,11 @@ def func19(arr):
         res[:, [0, -1]] = res[:, [-1, 0]]
     return res
 
+
+def func22(arr):
+    """22. Сумма всех чётных элементов массива."""
+    return int(np.sum(arr[arr % 2 == 0]))
+
 def main():
     rows = cols = 0
     arr = None
