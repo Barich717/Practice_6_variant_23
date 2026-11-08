@@ -92,6 +92,12 @@ def func16(arr):
     return [i for i in range(arr.shape[0]) if np.any(arr[i] == 10)]
 
 
+def func18(arr):
+    """18. Поменять местами первую и последнюю строки."""
+    res = arr.copy()
+    if res.shape[0] >= 2:
+        res[[0, -1]] = res[[-1, 0]]
+    return res
 
 
 def main():
