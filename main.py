@@ -1,41 +1,6 @@
 import numpy as np
 from collections import Counter
 
-def func16(arr):
-    """16. Номера строк, в которых есть хотя бы один элемент, равный 10."""
-    return [i for i in range(arr.shape[0]) if np.any(arr[i] == 10)]
-
-
-def func18(arr):
-    """18. Поменять местами первую и последнюю строки."""
-    res = arr.copy()
-    if res.shape[0] >= 2:
-        res[[0, -1]] = res[[-1, 0]]
-    return res
-
-
-def func19(arr):
-    """19. Поменять местами первый и последний столбцы."""
-    res = arr.copy()
-    if res.shape[1] >= 2:
-        res[:, [0, -1]] = res[:, [-1, 0]]
-    return res
-
-
-def func22(arr):
-    """22. Сумма всех чётных элементов массива."""
-    return int(np.sum(arr[arr % 2 == 0]))
-
-
-def func28(arr):
-    """28. Все неповторяющиеся элементы массива.
-    Элемент считается неповторяющимся, если он встречается ровно один раз.
-    """
-    flat = arr.flatten().tolist()
-    cnt = Counter(flat)
-    return [x for x in flat if cnt[x] == 1]
-
-
 # ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
 
 def input_size():
@@ -121,6 +86,13 @@ def functions_menu(arr):
         input("Нажмите Enter, чтобы продолжить...")
 
     return arr
+
+def func16(arr):
+    """16. Номера строк, в которых есть хотя бы один элемент, равный 10."""
+    return [i for i in range(arr.shape[0]) if np.any(arr[i] == 10)]
+
+
+
 
 def main():
     rows = cols = 0
