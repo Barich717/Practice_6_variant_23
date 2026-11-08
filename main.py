@@ -87,6 +87,7 @@ def functions_menu(arr):
 
     return arr
 
+
 def func16(arr):
     """16. Номера строк, в которых есть хотя бы один элемент, равный 10."""
     return [i for i in range(arr.shape[0]) if np.any(arr[i] == 10)]
@@ -99,6 +100,13 @@ def func18(arr):
         res[[0, -1]] = res[[-1, 0]]
     return res
 
+
+def func19(arr):
+    """19. Поменять местами первый и последний столбцы."""
+    res = arr.copy()
+    if res.shape[1] >= 2:
+        res[:, [0, -1]] = res[:, [-1, 0]]
+    return res
 
 def main():
     rows = cols = 0
