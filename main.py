@@ -113,6 +113,16 @@ def func22(arr):
     """22. Сумма всех чётных элементов массива."""
     return int(np.sum(arr[arr % 2 == 0]))
 
+
+def func28(arr):
+    """28. Все неповторяющиеся элементы массива.
+    Элемент считается неповторяющимся, если он встречается ровно один раз.
+    """
+    flat = arr.flatten().tolist()
+    cnt = Counter(flat)
+    return [x for x in flat if cnt[x] == 1]
+
+
 def main():
     rows = cols = 0
     arr = None
