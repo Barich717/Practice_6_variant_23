@@ -138,6 +138,7 @@ def main():
         choice = input("Ваш выбор: ").strip()
 
         if choice == "1":
+            rows, cols = input_size()
             arr = None
             print(f"Размер задан: {rows}x{cols}. Теперь создайте массив.")
 
@@ -155,10 +156,14 @@ def main():
             sub = input("Ваш выбор: ").strip()
 
             if sub == "1":
+                arr = create_manual(rows, cols)
                 print("Массив создан:")
+                show_array(arr)
 
             elif sub == "2":
+                arr = create_auto(rows, cols)
                 print("Массив создан:")
+                show_array(arr)
 
             elif sub == "3":
                 continue
@@ -169,10 +174,14 @@ def main():
         elif choice == "3":
             if arr is None:
                 print("Массив ещё не создан.")
+            else:
+                show_array(arr)
 
         elif choice == "4":
             if arr is None:
                 print("Сначала создайте массив (пункт 2).")
+            else:
+                arr = functions_menu(arr)
 
         elif choice == "5":
             print("Выход.")
