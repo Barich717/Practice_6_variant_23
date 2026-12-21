@@ -8,11 +8,14 @@ MIN_SWAP_SIZE = 2
 
 # ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
 
-def read_int(prompt, min_val=None):
-    """Безопасное чтение целого числа с проверкой минимального значения."""
+def read_int(prompt, min_val=None, default=None):
+    """Безопасное чтение целого числа с проверкой диапазона и значением по умолчанию."""
     while True:
+        raw = input(prompt).strip()
+        if raw == "" and default is not None:
+            return default
         try:
-            value = int(input(prompt))
+            value = int(raw)
             if min_val is not None and value < min_val:
                 print(f"Значение должно быть не меньше {min_val}.")
                 continue
@@ -34,14 +37,19 @@ def create_manual(rows, cols):
     return arr
 
 def create_auto(rows, cols):
-    return np.random.randint(DEFAULT_MIN, DEFAULT_MAX + 1, size=(rows, cols), dtype=int)
+    while True:
+        low = read_int(f"Минимум (Enter = {DEFAULT_MIN}): ", default=DEFAULT_MIN)
+        high = read_int(f"Максимум (Enter = {DEFAULT_MAX}): ", default=DEFAULT_MAX)
+        if low <= high:
+            return np.random.randint(low, high + 1, size=(rows, cols), dtype=int)
+        print("Ошибка: минимум не может быть больше максимума.")
 
 def create_array_menu(rows, cols):
     """Меню выбора способа создания массива."""
     while True:
         print("\nСоздание массива:")
         print("  1. Вручную")
-        print(f"  2. Автоматически (случайные целые от {DEFAULT_MIN} до {DEFAULT_MAX})")
+        print("  2. Автоматически (с настройкой диапазона)")
         print("  3. Назад")
         sub = input("Ваш выбор: ").strip()
 
@@ -57,6 +65,14 @@ def create_array_menu(rows, cols):
 def show_array(arr):
     print("\nТекущий массив:")
     print(arr)
+
+def show_statistics(arr):
+    """Вывод базовой статистики по матрице."""
+    print("\nСтатистика массива:")
+    print(f"  Размер: {arr.shape[0]}x{arr.shape[1]} (всего элементов: {arr.size})")
+    print(f"  Минимум: {int(np.min(arr))}")
+    print(f"  Максимум: {int(np.max(arr))}")
+    print(f"  Среднее: {float(np.mean(arr)):.2f}")
 
 # ---------- ФУНКЦИИ ОБРАБОТКИ (ВАРИАНТ 23) ----------
 
@@ -98,6 +114,7 @@ def functions_menu(arr):
         print("  3. Ф-ция 19: поменять местами первый и последний столбцы")
         print("  4. Ф-ция 22: сумма всех чётных элементов массива")
         print("  5. Ф-ция 28: все неповторяющиеся элементы массива")
+        print("  6. Статистика массива (min, max, среднее)")
         print("  0. Назад")
         choice = input("Ваш выбор: ").strip()
 
@@ -134,6 +151,8 @@ def functions_menu(arr):
                 print("Неповторяющиеся элементы:", uniq)
             else:
                 print("Неповторяющихся элементов нет.")
+        elif choice == "6":
+            show_statistics(arr)
         else:
             print("Нет такого пункта.")
 
@@ -147,7 +166,7 @@ def main():
 
     while True:
         print("\nМеню:")
-        print("  1. Ввод размера массива")
+        print(f"  1. Ввод размера массива (текущий: {rows}x{cols})")
         print("  2. Создание массива")
         print("  3. Просмотр созданного массива")
         print("  4. Выполнение функций")
@@ -185,3 +204,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
