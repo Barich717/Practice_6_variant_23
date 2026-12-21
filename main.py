@@ -66,16 +66,18 @@ def find_rows_with_target(arr):
 
 def swap_first_last_rows(arr):
     """18. Поменять местами первую и последнюю строки."""
+    if arr.shape[0] < MIN_SWAP_SIZE:
+        return None
     res = arr.copy()
-    if res.shape[0] >= MIN_SWAP_SIZE:
-        res[[0, -1]] = res[[-1, 0]]
+    res[[0, -1]] = res[[-1, 0]]
     return res
 
 def swap_first_last_cols(arr):
     """19. Поменять местами первый и последний столбцы."""
+    if arr.shape[1] < MIN_SWAP_SIZE:
+        return None
     res = arr.copy()
-    if res.shape[1] >= MIN_SWAP_SIZE:
-        res[:, [0, -1]] = res[:, [-1, 0]]
+    res[:, [0, -1]] = res[:, [-1, 0]]
     return res
 
 def sum_even_elements(arr):
@@ -109,13 +111,21 @@ def functions_menu(arr):
             else:
                 print(f"Строк с элементом {TARGET_VALUE} нет.")
         elif choice == "2":
-            arr = swap_first_last_rows(arr)
-            print("Массив после замены первой и последней строк:")
-            show_array(arr)
+            swapped = swap_first_last_rows(arr)
+            if swapped is None:
+                print("Недостаточно строк для перестановки (нужно минимум 2).")
+            else:
+                arr = swapped
+                print("Массив после замены первой и последней строк:")
+                show_array(arr)
         elif choice == "3":
-            arr = swap_first_last_cols(arr)
-            print("Массив после замены первого и последнего столбцов:")
-            show_array(arr)
+            swapped = swap_first_last_cols(arr)
+            if swapped is None:
+                print("Недостаточно столбцов для перестановки (нужно минимум 2).")
+            else:
+                arr = swapped
+                print("Массив после замены первого и последнего столбцов:")
+                show_array(arr)
         elif choice == "4":
             print("Сумма чётных элементов:", sum_even_elements(arr))
         elif choice == "5":
