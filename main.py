@@ -1,5 +1,4 @@
 import numpy as np
-from collections import Counter
 
 # Константы
 DEFAULT_MIN = 0
@@ -37,8 +36,57 @@ def create_manual(rows, cols):
 def create_auto(rows, cols):
     return np.random.randint(DEFAULT_MIN, DEFAULT_MAX + 1, size=(rows, cols), dtype=int)
 
+def create_array_menu(rows, cols):
+    """Меню выбора способа создания массива."""
+    while True:
+        print("\nСоздание массива:")
+        print("  1. Вручную")
+        print(f"  2. Автоматически (случайные целые от {DEFAULT_MIN} до {DEFAULT_MAX})")
+        print("  3. Назад")
+        sub = input("Ваш выбор: ").strip()
+
+        if sub == "1":
+            return create_manual(rows, cols)
+        elif sub == "2":
+            return create_auto(rows, cols)
+        elif sub == "3":
+            return None
+        else:
+            print("Нет такого пункта.")
+
 def show_array(arr):
+    print("\nТекущий массив:")
     print(arr)
+
+# ---------- ФУНКЦИИ ОБРАБОТКИ (ВАРИАНТ 23) ----------
+
+def find_rows_with_target(arr):
+    """16. Номера строк, в которых есть хотя бы один элемент, равный TARGET_VALUE."""
+    return [i for i in range(arr.shape[0]) if np.any(arr[i] == TARGET_VALUE)]
+
+def swap_first_last_rows(arr):
+    """18. Поменять местами первую и последнюю строки."""
+    res = arr.copy()
+    if res.shape[0] >= MIN_SWAP_SIZE:
+        res[[0, -1]] = res[[-1, 0]]
+    return res
+
+def swap_first_last_cols(arr):
+    """19. Поменять местами первый и последний столбцы."""
+    res = arr.copy()
+    if res.shape[1] >= MIN_SWAP_SIZE:
+        res[:, [0, -1]] = res[:, [-1, 0]]
+    return res
+
+def sum_even_elements(arr):
+    """22. Сумма всех чётных элементов массива."""
+    return int(np.sum(arr[arr % 2 == 0]))
+
+def find_unique_elements(arr):
+    """28. Все неповторяющиеся элементы массива (встречаются 1 раз)."""
+    values, counts = np.unique(arr, return_counts=True)
+    unique_set = set(values[counts == 1])
+    return [int(x) for x in arr.flatten() if x in unique_set]
 
 def functions_menu(arr):
     while True:
@@ -54,24 +102,24 @@ def functions_menu(arr):
         if choice == "0":
             break
         elif choice == "1":
-            rows = func16(arr)
+            rows = find_rows_with_target(arr)
             if rows:
                 print("0-based индексы строк:", rows)
                 print("Номера строк (1-based):", [i + 1 for i in rows])
             else:
                 print(f"Строк с элементом {TARGET_VALUE} нет.")
         elif choice == "2":
-            arr = func18(arr)
+            arr = swap_first_last_rows(arr)
             print("Массив после замены первой и последней строк:")
             show_array(arr)
         elif choice == "3":
-            arr = func19(arr)
+            arr = swap_first_last_cols(arr)
             print("Массив после замены первого и последнего столбцов:")
             show_array(arr)
         elif choice == "4":
-            print("Сумма чётных элементов:", func22(arr))
+            print("Сумма чётных элементов:", sum_even_elements(arr))
         elif choice == "5":
-            uniq = func28(arr)
+            uniq = find_unique_elements(arr)
             if uniq:
                 print("Неповторяющиеся элементы:", uniq)
             else:
@@ -82,29 +130,6 @@ def functions_menu(arr):
         input("Нажмите Enter, чтобы продолжить...")
 
     return arr
-
-def func16(arr):
-    return [i for i in range(arr.shape[0]) if np.any(arr[i] == TARGET_VALUE)]
-
-def func18(arr):
-    res = arr.copy()
-    if res.shape[0] >= MIN_SWAP_SIZE:
-        res[[0, -1]] = res[[-1, 0]]
-    return res
-
-def func19(arr):
-    res = arr.copy()
-    if res.shape[1] >= MIN_SWAP_SIZE:
-        res[:, [0, -1]] = res[:, [-1, 0]]
-    return res
-
-def func22(arr):
-    return int(np.sum(arr[arr % 2 == 0]))
-
-def func28(arr):
-    flat = arr.flatten().tolist()
-    cnt = Counter(flat)
-    return [x for x in flat if cnt[x] == 1]
 
 def main():
     rows = cols = 0
@@ -127,25 +152,11 @@ def main():
             if rows == 0 or cols == 0:
                 print("Сначала введите размер массива (пункт 1).")
                 continue
-
-            print("\nСоздание массива:")
-            print("  1. Вручную")
-            print(f"  2. Автоматически (случайные целые от {DEFAULT_MIN} до {DEFAULT_MAX})")
-            print("  3. Назад")
-            sub = input("Ваш выбор: ").strip()
-
-            if sub == "1":
-                arr = create_manual(rows, cols)
+            new_arr = create_array_menu(rows, cols)
+            if new_arr is not None:
+                arr = new_arr
                 print("Массив создан:")
                 show_array(arr)
-            elif sub == "2":
-                arr = create_auto(rows, cols)
-                print("Массив создан:")
-                show_array(arr)
-            elif sub == "3":
-                continue
-            else:
-                print("Нет такого пункта.")
         elif choice == "3":
             if arr is None:
                 print("Массив ещё не создан.")
